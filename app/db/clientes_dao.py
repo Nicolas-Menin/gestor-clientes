@@ -23,10 +23,42 @@ def crear_cliente(nombre,apellido,correo,telefono):
                     """,(nombre,apellido,correo,telefono))
 
         conn.commit()
-
+        return True
     except sqlite3.Error as e:
         print("No se a podido crear al cliente, error: ", e)
+        return False
     finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+def obtener_clientes():
+    """Cargar datos"""
+    conn = conexion_bd()
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute("""
+
+                    SELECT id,nombre,apellido,correo,telefono
+                    FROM clientes
+
+                    ORDER BY id DESC
+
+
+
+                    """)
+
+
+        return cursor.fetchall()
+
+    except sqlite3.Error as e:
+        print("No se a podido cargar los daots en el treeview, error: ",e)
+        return []
+    finally:
+
         if cursor:
             cursor.close()
         if conn:
@@ -50,9 +82,10 @@ def eliminar_cliente(id_cliente):
                     """,(id_cliente,))
 
         conn.commit()
-
+        return True
     except sqlite3.Error as e:
         print("No se a podido eliminar al cliente, error: ", e)
+        return False
     finally:
         if cursor:
             cursor.close()
@@ -76,8 +109,10 @@ def actualizar_cliente(id_cliente,nombre,apellido,correo,telefono):
                     """,(nombre,apellido,correo,telefono,id_cliente))
 
         conn.commit()
+        return True
     except sqlite3.Error as e:
         print("No se a podido actualizar el cliente, error: ", e)
+        return False
     finally:
         if cursor:
             cursor.close()
