@@ -45,7 +45,7 @@ def obtener_clientes():
                     SELECT id,nombre,apellido,correo,telefono
                     FROM clientes
 
-                    ORDER BY id DESC
+                    ORDER BY id ASC
 
 
 

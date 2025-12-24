@@ -22,13 +22,13 @@ class App(ctk.CTk):
 
         self.title("Gestor Clientes")
         self.geometry("1200x550")
-        self.minsize(800, 500)
+        self.minsize(1100, 500)
 
 
         # FRAMES
 
         self.frame_titulo = ctk.CTkFrame(self,fg_color="#1e1e1e",corner_radius=50)
-        self.frame_titulo.place(relx=0.5,rely=0.1, relwidth=0.3, relheight=0.1,anchor="center")
+        self.frame_titulo.place(relx=0.5,rely=0.08, relwidth=0.3, relheight=0.1,anchor="center")
 
         self.frame_crud = ctk.CTkFrame(self,fg_color="#404040")
         self.frame_crud.place(relx=0.25,rely=0.5 ,relwidth=0.4, relheight=0.7,anchor="center")
@@ -138,8 +138,10 @@ class App(ctk.CTk):
         """Eliminar clientes"""
         id_cliente = self.obtener_id()
 
+
         if id_cliente is None:
             self.mensaje("ESPERA","NO HAS SELECCIONADO NINGUN CLIENTE!","warning","OK",None)
+
 
         else:
 
@@ -183,7 +185,12 @@ class App(ctk.CTk):
 
         datos = self.obtener_datos()
 
-        if datos[1] == "" or datos[2]  == "" or datos[3]  == "" or datos[4]  =="":
+        if (datos[1] == "" or datos[2]  == "" or datos[3]  == ""
+              or datos[4]  =="" and datos[0] is not None):
+            self.mensaje("ESPERA","NO PUEDES ACTUALIZAR UN CLIENTE CON CAMPOS VACIOS",
+                         "warning","OK",None)
+
+        elif datos[1] == "" or datos[2]  == "" or datos[3]  == "" or datos[4]  =="":
             self.mensaje("ESPERA","NO HAS SELECCIONADO NINGUN CLIENTE!","warning","OK",None)
 
 
@@ -234,6 +241,8 @@ class App(ctk.CTk):
         self.entrada_nombre.focus()
 
 
+
+
     def obtener_datos(self):
         """Obtener datos de los Entrys"""
         nombre = self.entrada_nombre.get()
@@ -241,6 +250,7 @@ class App(ctk.CTk):
         correo = self.entrada_correo.get()
         telefono = self.entrada_telefono.get()
         id_columna = self.obtener_id()
+
 
 
         return id_columna,nombre,apellido,correo,telefono
@@ -269,9 +279,9 @@ class App(ctk.CTk):
         """Funcion para crear mensajes"""
         mensaje = CTkMessagebox(self,
                       width=350,
-                      title=f"{titulo}",
-                      message=f"{mensaje}",
-                      icon=f"{icono}",
+                      title=titulo,
+                      message=mensaje,
+                      icon=icono,
                       option_1=opcion_1,
                       option_2=opcion_2)
 
