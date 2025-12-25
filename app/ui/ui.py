@@ -104,7 +104,7 @@ class App(ctk.CTk):
                                            corner_radius=50,text="LIMPIAR",font=("Segui UI",20),
                                            fg_color="#1345bb",
                                            hover_color="#140b91",
-                                           command=self.borrar_datos)
+                                           command=self._borrar_datos)
         self.boton_limpiar.place(relx=0.36,rely=0.91)
         #ARBOL
 
@@ -128,7 +128,7 @@ class App(ctk.CTk):
 
 
         # EVENTOS
-        self.cargar_datos()
+        self._cargar_datos()
         self.tabla_clientes.bind("<<TreeviewSelect>>", self.seleccion_columna)
 
 
@@ -136,7 +136,7 @@ class App(ctk.CTk):
 
     def eliminar_cliente(self):
         """Eliminar clientes"""
-        id_cliente = self.obtener_id()
+        id_cliente = self._obtener_id()
 
 
         if id_cliente is None:
@@ -153,16 +153,16 @@ class App(ctk.CTk):
 
                 resultado = eliminar_cliente(id_cliente)
                 if resultado:
-                    self.cargar_datos()
+                    self._cargar_datos()
                     self.mensaje("ELIMINADO","CLIENTE ELIMINADO CORRECTAMENTE!","check","OK",None)
-                    self.borrar_datos()
+                    self._borrar_datos()
                 else:
                     self.mensaje("ERROR","NO SE A PODIDO ELIMINAR EL CLIENTE","cancel","OK",None)
 
 
     def guardar_cliente(self):
         """Guardar clientes"""
-        datos = self.obtener_datos()
+        datos = self._obtener_datos()
 
         if datos[1] == "" or datos[2]  == "" or datos[3]  == "" or datos[4]  =="":
             self.mensaje("ERROR","COMPLETE LOS CAMPOS!","cancel","OK",None)
@@ -172,9 +172,9 @@ class App(ctk.CTk):
             resultado = crear_cliente(datos[1] ,datos[2] ,datos[3] ,datos[4] )
 
             if resultado:
-                self.cargar_datos()
+                self._cargar_datos()
                 self.mensaje("GUARDADO","SE HA GUARDADO CORRECTAMENTE EL CLIENTE","info","OK",None)
-                self.borrar_datos()
+                self._borrar_datos()
             else:
                 self.mensaje("ERROR","NO SE HA PODIDO GUARDAR EL CLIENTE CORRECTAMENTE",
                              "cancel","OK",None)
@@ -183,10 +183,10 @@ class App(ctk.CTk):
     def actualizar_cliente(self):
         """Actualizar datos de cliente"""
 
-        datos = self.obtener_datos()
+        datos = self._obtener_datos()
 
         if (datos[1] == "" or datos[2]  == "" or datos[3]  == ""
-              or datos[4]  =="" and datos[0] is not None):
+              or datos[4]  =="") and datos[0] is not None:
             self.mensaje("ESPERA","NO PUEDES ACTUALIZAR UN CLIENTE CON CAMPOS VACIOS",
                          "warning","OK",None)
 
@@ -204,11 +204,11 @@ class App(ctk.CTk):
                 self.tabla_clientes.item(id_columna,values=datos)
                 self.tabla_clientes.selection_remove(self.tabla_clientes.selection())
                 self.mensaje("ACTUALIZADO","CLIENTE ACTUALIZADO CORRECTAMENTE!","check","OK",None)
-                self.borrar_datos()
+                self._borrar_datos()
 
             else:
                 self.mensaje("ERROR","NO SE A PODIDO ACTUALIZAR EL CLIENTE","cancel","OK",None)
-                self.borrar_datos()
+                self._borrar_datos()
 
 
     def seleccion_columna(self,event):
@@ -223,7 +223,7 @@ class App(ctk.CTk):
         correo = valores[3]
         telefono = valores[4]
 
-        self.borrar_datos()
+        self._borrar_datos()
         self.entrada_nombre.insert(0,nombre)
         self.entrada_apellido.insert(0,apellido)
         self.entrada_correo.insert(0,correo)
@@ -232,7 +232,7 @@ class App(ctk.CTk):
 
     # FUNCIONES DE DATOS
 
-    def borrar_datos(self):
+    def _borrar_datos(self):
         """Borrar datos de los Entry's"""
         self.entrada_nombre.delete(0,"end")
         self.entrada_apellido.delete(0,"end")
@@ -243,19 +243,19 @@ class App(ctk.CTk):
 
 
 
-    def obtener_datos(self):
+    def _obtener_datos(self):
         """Obtener datos de los Entrys"""
         nombre = self.entrada_nombre.get()
         apellido = self.entrada_apellido.get()
         correo = self.entrada_correo.get()
         telefono = self.entrada_telefono.get()
-        id_columna = self.obtener_id()
+        id_columna = self._obtener_id()
 
 
 
         return id_columna,nombre,apellido,correo,telefono
 
-    def obtener_id(self):
+    def _obtener_id(self):
         """Obtener id especifico del cliente"""
         columna = self.tabla_clientes.selection()
         if not columna:
@@ -263,7 +263,7 @@ class App(ctk.CTk):
         valor = self.tabla_clientes.item(columna,"values")
         return valor[0]
 
-    def cargar_datos(self):
+    def _cargar_datos(self):
         """Cargar datos en el Treeview"""
 
         for item in self.tabla_clientes.get_children():
