@@ -55,7 +55,7 @@ def obtener_clientes():
         return cursor.fetchall()
 
     except sqlite3.Error as e:
-        print("No se a podido cargar los daots en el treeview, error: ",e)
+        print("No se a podido cargar los datos en el treeview, error: ",e)
         return []
     finally:
 

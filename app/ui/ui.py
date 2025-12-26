@@ -4,12 +4,12 @@ Importamos librerias para la UI
 
 """
 
-
+import csv
+import os
 from tkinter import ttk
 from CTkMessagebox import CTkMessagebox
 import customtkinter as ctk
 from app.db.clientes_dao import crear_cliente,eliminar_cliente,actualizar_cliente,obtener_clientes
-
 
 
 
@@ -106,6 +106,14 @@ class App(ctk.CTk):
                                            hover_color="#140b91",
                                            command=self._borrar_datos)
         self.boton_limpiar.place(relx=0.36,rely=0.91)
+
+        self.exportar_cvs = ctk.CTkButton(self,width=100,
+                                           corner_radius=50,text="EXPORTAR CVS",
+                                           font=("Segui UI",20),
+                                           fg_color="#bb13bb",
+                                           hover_color="#810b75",
+                                           command=self.exportacion_csv)
+        self.exportar_cvs.place(relx= 0.63, rely= 0.8)
         #ARBOL
 
         self.tabla_clientes = ttk.Treeview(self,columns=["id_cliente",
@@ -130,6 +138,28 @@ class App(ctk.CTk):
         # EVENTOS
         self._cargar_datos()
         self.tabla_clientes.bind("<<TreeviewSelect>>", self.seleccion_columna)
+
+    # EXPORTACION
+
+
+    def exportacion_csv(self):
+        """Exportar cvs de clientes"""
+        clientes = obtener_clientes()
+        if not os.path.exists("exports"):
+            os.makedirs("exports")
+
+        if clientes:
+
+            with open("exports/clientes.csv","w",encoding="utf-8",newline="") as cvs_file:
+                escritor = csv.writer(cvs_file,delimiter=";")
+                escritor.writerow(["ID","Nombre","Apellido","Correo","Telefono"])
+                escritor.writerows(clientes)
+
+            mensaje = self.mensaje("EXPORTADO","EXPORTADO CORRECTAMENTE, ABRIR DIRECTORIO?",
+                         "check"," NO","SI")
+
+            if mensaje == "SI":
+                os.startfile(os.path.abspath("exports/clientes.csv"))
 
 
     # FUNCIONES DEL CRUD
@@ -184,7 +214,7 @@ class App(ctk.CTk):
         """Actualizar datos de cliente"""
 
         datos = self._obtener_datos()
-
+        print(datos)
         if (datos[1] == "" or datos[2]  == "" or datos[3]  == ""
               or datos[4]  =="") and datos[0] is not None:
             self.mensaje("ESPERA","NO PUEDES ACTUALIZAR UN CLIENTE CON CAMPOS VACIOS",
